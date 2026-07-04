@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Una página hecha con todo el amor del mundo para Gaby">
+    <meta name="theme-color" content="#D42027">
+
+    <!-- Open Graph / vista previa al compartir el link -->
+    <meta property="og:title" content="Para Gaby ❤️ — Con todo mi amor">
+    <meta property="og:description" content="15 razones, un jardín y una carta para la personita más especial de mi universo.">
+    <meta property="og:type" content="website">
+
+    <title>Para Gaby ❤️ — Con todo mi amor</title>
+
+    <!-- Favicon con emoji de corazón -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+
+    <!-- Google Fonts: Gaegu, Indie Flower, Patrick Hand, Delius Swash Caps, Short Stack -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Indie+Flower&family=Patrick+Hand&family=Delius+Swash+Caps&family=Short+Stack&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pre-apertura">
+
+    <!-- ============================================= -->
+    <!-- SOBRE DE BIENVENIDA: se ve primero, se abre con un clic -->
+    <!-- ============================================= -->
+    <div class="sobre-overlay" id="sobreOverlay">
+        <button class="sobre" id="sobreBoton" aria-label="Abrir el sobre para Gaby">
+            <span class="sobre-solapa" aria-hidden="true"></span>
+            <span class="sobre-cuerpo" aria-hidden="true">
+                <span class="sobre-corazon">❤️</span>
+            </span>
+            <span class="sobre-texto">Para ti, Gaby<br><small>toca para abrir</small></span>
+        </button>
+    </div>
+
+    <!-- ============================================= -->
+    <!-- BARRA DE PROGRESO DE LECTURA -->
+    <!-- ============================================= -->
+    <div class="barra-progreso" aria-hidden="true"><div class="barra-progreso-relleno" id="barraProgreso"></div></div>
+
+    <!-- ============================================= -->
+    <!-- PUNTOS DE NAVEGACIÓN LATERAL -->
+    <!-- ============================================= -->
+    <nav class="nav-puntos" id="navPuntos" aria-label="Navegación por secciones">
+        <a href="#hero" class="punto-nav activo" data-nombre="Inicio" aria-label="Ir a Inicio"></a>
+        <a href="#especial" class="punto-nav" data-nombre="Lo especial de ti" aria-label="Ir a Lo especial de ti"></a>
+        <a href="#frasco" class="punto-nav" data-nombre="Frasco de recuerdos" aria-label="Ir al Frasco de recuerdos"></a>
+        <a href="#jardin" class="punto-nav" data-nombre="Jardín" aria-label="Ir al Jardín"></a>
+        <a href="#cumple" class="punto-nav" data-nombre="15 de mayo" aria-label="Ir a 15 de mayo"></a>
+    </nav>
+
+    <!-- ============================================= -->
+    <!-- BOTÓN VOLVER ARRIBA -->
+    <!-- ============================================= -->
+    <button class="volver-arriba" id="volverArriba" aria-label="Volver al inicio">↑</button>
+
+    <!-- ============================================= -->
+    <!-- CURSOR PERSONALIZADO (corazón que sigue el mouse, ver script.js) -->
+    <!-- ============================================= -->
+    <div class="cursor-heart" id="cursorHeart" aria-hidden="true">❤️</div>
+
+    <!-- ============================================= -->
+    <!-- CONTENEDOR DE PARTÍCULAS FLOTANTES (se llena dinámicamente vía JS) -->
+    <!-- ============================================= -->
+    <div id="particulasContainer" class="particulas-container" aria-hidden="true"></div>
+
+    <!-- ============================================= -->
+    <!-- HEADER / HERO -->
+    <!-- ============================================= -->
+    <header class="hero" id="hero">
+
+        <!-- Nubes decorativas -->
+        <div class="nube nube-1" aria-hidden="true"></div>
+        <div class="nube nube-2" aria-hidden="true"></div>
+        <div class="nube nube-3" aria-hidden="true"></div>
+        <div class="nube nube-4" aria-hidden="true"></div>
+        <div class="nube nube-5" aria-hidden="true"></div>
+
+        <!-- Casita de Snoopy con Woodstock -->
+        <div class="casa-snoopy" aria-hidden="true">
+            <div class="techo"></div>
+            <div class="cuerpo-casa">
+                <div class="puerta"></div>
+            </div>
+
+            <!-- Snoopy acostado sobre el techo -->
+            <!-- 🐶 SUBE AQUÍ TU IMAGEN: guárdala como "snoopy-techo.png" (fondo transparente recomendado) en la misma carpeta que este archivo -->
+            <div class="snoopy-en-techo">
+                <span class="corazon-flotante-svg" aria-hidden="true">❤️</span>
+                <img src="snoopy3.jfif"
+                     alt="Snoopy acostado sobre el techo de su casita"
+                     class="img-snoopy img-snoopy-techo"
+                     onerror="this.classList.add('img-error')">
+                <div class="snoopy-placeholder snoopy-placeholder-techo" aria-hidden="true">🐾</div>
+            </div>
+
+            <!-- Woodstock, pajarito amarillo posado cerca de Snoopy -->
+            <div class="woodstock">
+                <svg viewBox="0 0 40 35" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Woodstock posado junto a Snoopy">
+                    <path d="M31 19 Q37 15 36 23 Q31 22 31 19 Z" fill="#F9D857"/>
+                    <ellipse cx="21" cy="21" rx="11" ry="9" fill="#F9D857"/>
+                    <path d="M14 18 Q9 22 14 27 Q19 24 17 18 Z" fill="#F9A825"/>
+                    <circle cx="11" cy="12" r="7" fill="#F9D857"/>
+                    <path d="M6 12 L1 10 L6 15 Z" fill="#F9A825"/>
+                    <circle cx="11" cy="10" r="1.4" fill="#1A1A1A"/>
+                    <path d="M17 29 L15 33 M25 29 L27 33" stroke="#F9A825" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="hero-contenido">
+            <h1 class="titulo-principal">
+                <span class="para">Para</span>
+                <span class="nombre-gaby">Gaby</span>
+                <span class="corazon-titulo">❤️</span>
+            </h1>
+
+            <p class="subtitulo-hero" id="typewriter"></p>
+
+            <!-- Fotos de Gaby estilo polaroid -->
+            <div class="fotos-hero">
+                <div class="marco-foto marco-1">
+                    <img src="gaby1.jpeg" alt="La sonrisa más hermosa" class="foto-gaby">
+                    <div class="brillo-marco"></div>
+                </div>
+                <div class="marco-foto marco-2">
+                    <img src="gaby3.jpeg" alt="Esos ojitos lindos" class="foto-gaby">
+                    <div class="brillo-marco"></div>
+                </div>
+                <div class="marco-foto marco-3">
+                    <img src="gaby4.jpeg" alt="Mi persona especial" class="foto-gaby">
+                    <div class="brillo-marco"></div>
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                <span>Descubre más</span>
+                <div class="flecha-abajo" aria-hidden="true">⌄</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ============================================= -->
+        <!-- SECCIÓN 1: LO ESPECIAL DE GABY -->
+        <!-- ============================================= -->
+        <section class="seccion-especial" id="especial">
+            <h2 class="titulo-seccion">
+                <span class="icono-titulo" aria-hidden="true">✨</span>
+                Lo especial de ti
+                <span class="icono-titulo" aria-hidden="true">✨</span>
+            </h2>
+
+            <div class="cards-container">
+                <div class="card-especial" data-delay="0">
+                    <div class="card-icono" aria-hidden="true">👁️✨</div>
+                    <h3>Tus Ojitos </h3>
+                    <p>Tus ojos son dos lagunas donde me pierdo sin querer encontrar la salida. Guardan un brillo propio, como pequeñas estrellas que se asoman cada vez que sonríes.</p>
+                </div>
+
+                <div class="card-especial" data-delay="200">
+                    <div class="card-icono" aria-hidden="true">⚽</div>
+                    <h3>La mejor del futbol</h3>
+                    <p>Aun no te he visto jugar amor, pero se que eres una crack dentro y fuera de la cancha, nunca cambies te amo muchísimo.</p>
+                </div>
+
+                <div class="card-especial" data-delay="400">
+                    <div class="card-icono" aria-hidden="true">🏐</div>
+                    <h3>Mi Estrella del Vóley</h3>
+                    <p>Quisiera poder acompañarte y ver tus partidos, animarte y gritar que tu eres la mejor jugadora :3 .</p>
+                </div>
+
+                <div class="card-especial" data-delay="600">
+                    <div class="card-icono" aria-hidden="true">📚☀️</div>
+                    <h3>Domingos</h3>
+                    <p>Entre las clases de la miss y la fregadera de los chavalos encontramos un ratito para reírnos y aprender juntos. Los domingos ya no son solo el fin de la semana, son la clase que más espero.</p>
+                </div>
+
+                <div class="card-especial" data-delay="800">
+                    <div class="card-icono" aria-hidden="true">🤍🌷</div>
+                    <h3>Blanquita &amp; Bajita</h3>
+                    <p>Pequeñita por fuera, gigante por dentro. Tienes un corazón enorme, te has vuelto lo mas importante en mi vida.</p>
+                </div>
+
+                <div class="card-especial" data-delay="1000">
+                    <div class="card-icono" aria-hidden="true">🎂🎈</div>
+                    <h3>15 de Mayo</h3>
+                    <p>Hay fechas que el calendario marca en rojo sin que nadie se lo pida. El 15 de mayo es una de ellas: el día en que el mundo ganó a alguien tan especial como tú.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- SECCIÓN 2: EL FRASCO DE LOS RECUERDOS -->
+        <!-- ============================================= -->
+        <section class="seccion-frasco" id="frasco">
+            <h2 class="titulo-seccion">
+                <span class="icono-titulo" aria-hidden="true">🏺</span>
+                El Frasco de los Recuerdos
+            </h2>
+            <p class="instruccion-frasco">Haz clic en cada pergamino para descubrir un mensaje especial... (son 15, como tu día)</p>
+
+            <div class="contador-pergaminos">
+                <span id="pergaminosAbiertos">0 / 15 pergaminos descubiertos</span>
+            </div>
+
+            <div class="frasco" id="frascoContainer">
+                <div class="frasco-brillo" aria-hidden="true"></div>
+
+                <div class="tapa-frasco" aria-hidden="true">
+                    <div class="tapa-corcho"></div>
+                    <div class="tapa-lazo">🎀</div>
+                </div>
+
+                <div class="cuerpo-frasco">
+                    <!-- 15 pergaminos, cada uno con su posición y rotación aleatoria vía variables CSS -->
+                    <div class="pergamino" data-mensaje="1" style="--x:10%; --y:8%; --r:-15deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">1</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="2" style="--x:32%; --y:5%; --r:10deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">2</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="3" style="--x:55%; --y:10%; --r:-8deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">3</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="4" style="--x:75%; --y:6%; --r:18deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">4</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="5" style="--x:15%; --y:30%; --r:12deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">5</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="6" style="--x:40%; --y:28%; --r:-20deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">6</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="7" style="--x:63%; --y:32%; --r:6deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">7</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="8" style="--x:82%; --y:28%; --r:-10deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">8</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="9" style="--x:8%; --y:52%; --r:-5deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">9</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="10" style="--x:30%; --y:55%; --r:20deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">10</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="11" style="--x:52%; --y:50%; --r:-15deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">11</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="12" style="--x:72%; --y:54%; --r:8deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">12</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="13" style="--x:20%; --y:75%; --r:-10deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">13</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="14" style="--x:45%; --y:78%; --r:15deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">14</span>
+                    </div>
+                    <div class="pergamino" data-mensaje="15" style="--x:65%; --y:74%; --r:-6deg;">
+                        <div class="pergamino-cuerpo" aria-hidden="true">📜</div>
+                        <span class="pergamino-num">15</span>
+                    </div>
+                </div>
+
+                <div class="base-frasco" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- MODAL DEL PERGAMINO -->
+        <!-- ============================================= -->
+        <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="pergaminoTexto">
+            <div class="modal-pergamino" id="modalPergamino">
+                <div class="pergamino-desenrollado">
+                    <div class="pergamino-borde-sup" aria-hidden="true"></div>
+                    <div class="pergamino-contenido" id="pergaminoTexto"></div>
+                    <div class="pergamino-borde-inf" aria-hidden="true"></div>
+                    <div class="pergamino-sello" aria-hidden="true">❤️</div>
+                    <button class="cerrar-modal" id="cerrarModal" aria-label="Cerrar mensaje">✕</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- SECCIÓN 3: JARDÍN DE FLORES -->
+        <!-- ============================================= -->
+        <section class="seccion-jardin" id="jardin">
+            <h2 class="titulo-seccion">
+                <span class="icono-titulo" aria-hidden="true">🌷</span>
+                Jardín de Flores
+                <span class="icono-titulo" aria-hidden="true">🌻</span>
+            </h2>
+            <p class="subtitulo-jardin">Tulipanes y girasoles, no se si te gustan amor, pero yo considero que son especiales...</p>
+
+            <div class="jardin">
+
+                <!-- Tulipán 1 -->
+                <div class="flor tulipan tulipan-1">
+                    <div class="flor-cuerpo">
+                        <div class="petalos-tulipan">
+                            <div class="petalo-t p1"></div>
+                            <div class="petalo-t p2"></div>
+                            <div class="petalo-t p3"></div>
+                            <div class="petalo-t p4"></div>
+                            <div class="centro-tulipan"></div>
+                        </div>
+                        <div class="tallo"></div>
+                        <div class="hoja hoja-izq"></div>
+                        <div class="hoja hoja-der"></div>
+                    </div>
+                </div>
+
+                <!-- Tulipán 2 -->
+                <div class="flor tulipan tulipan-2">
+                    <div class="flor-cuerpo">
+                        <div class="petalos-tulipan">
+                            <div class="petalo-t p1"></div>
+                            <div class="petalo-t p2"></div>
+                            <div class="petalo-t p3"></div>
+                            <div class="petalo-t p4"></div>
+                            <div class="centro-tulipan"></div>
+                        </div>
+                        <div class="tallo"></div>
+                        <div class="hoja hoja-izq"></div>
+                        <div class="hoja hoja-der"></div>
+                    </div>
+                </div>
+
+                <!-- Girasol 1 -->
+                <div class="flor girasol girasol-1">
+                    <div class="flor-cuerpo">
+                        <div class="centro-girasol">
+                            <div class="petalo-g pg1"></div>
+                            <div class="petalo-g pg2"></div>
+                            <div class="petalo-g pg3"></div>
+                            <div class="petalo-g pg4"></div>
+                            <div class="petalo-g pg5"></div>
+                            <div class="petalo-g pg6"></div>
+                            <div class="petalo-g pg7"></div>
+                            <div class="petalo-g pg8"></div>
+                            <div class="petalo-g pg9"></div>
+                            <div class="petalo-g pg10"></div>
+                            <div class="petalo-g pg11"></div>
+                            <div class="petalo-g pg12"></div>
+                            <div class="semillas"></div>
+                        </div>
+                        <div class="tallo-girasol"></div>
+                        <div class="hoja-g hoja-g-izq"></div>
+                        <div class="hoja-g hoja-g-der"></div>
+                    </div>
+                </div>
+
+                <!-- Tulipán 3 -->
+                <div class="flor tulipan tulipan-3">
+                    <div class="flor-cuerpo">
+                        <div class="petalos-tulipan">
+                            <div class="petalo-t p1"></div>
+                            <div class="petalo-t p2"></div>
+                            <div class="petalo-t p3"></div>
+                            <div class="petalo-t p4"></div>
+                            <div class="centro-tulipan"></div>
+                        </div>
+                        <div class="tallo"></div>
+                        <div class="hoja hoja-izq"></div>
+                        <div class="hoja hoja-der"></div>
+                    </div>
+                </div>
+
+                <!-- Girasol 2 -->
+                <div class="flor girasol girasol-2">
+                    <div class="flor-cuerpo">
+                        <div class="centro-girasol">
+                            <div class="petalo-g pg1"></div>
+                            <div class="petalo-g pg2"></div>
+                            <div class="petalo-g pg3"></div>
+                            <div class="petalo-g pg4"></div>
+                            <div class="petalo-g pg5"></div>
+                            <div class="petalo-g pg6"></div>
+                            <div class="petalo-g pg7"></div>
+                            <div class="petalo-g pg8"></div>
+                            <div class="petalo-g pg9"></div>
+                            <div class="petalo-g pg10"></div>
+                            <div class="petalo-g pg11"></div>
+                            <div class="petalo-g pg12"></div>
+                            <div class="semillas"></div>
+                        </div>
+                        <div class="tallo-girasol"></div>
+                        <div class="hoja-g hoja-g-izq"></div>
+                        <div class="hoja-g hoja-g-der"></div>
+                    </div>
+                </div>
+
+                <!-- Mariposa decorativa -->
+                <div class="mariposa" aria-hidden="true">🦋</div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- SECCIÓN 4: 15 DE MAYO -->
+        <!-- ============================================= -->
+        <section class="seccion-cumple" id="cumple">
+            <h2 class="titulo-seccion">
+                <span class="icono-titulo" aria-hidden="true">🎂</span>
+                15 de Mayo
+                <span class="icono-titulo" aria-hidden="true">🎈</span>
+            </h2>
+
+            <div class="tarjeta-cumple">
+                <div class="calendario" aria-hidden="true">
+                    <div class="mes">MAYO</div>
+                    <div class="dia">15</div>
+                    <div class="corazon-calendario">❤️</div>
+                </div>
+
+                <div class="mensaje-cumple">
+                    <p>El 15 de mayo el cielo decidió regalarle al mundo un poquito más de luz, un poquito más de ternura... y a ti.</p>
+                    <p>Cada vela que soples es un deseo que espero se cumpla, aunque para mí el deseo más grande ya se cumplió el día en que te conocí.</p>
+                    <p>Que este día, y todos los que vienen, estén llenos de risas, tulipanes, girasoles y todo el amor que mereces.</p>
+                </div>
+
+                <div class="pastelito-wrap">
+                    <button class="pastelito" id="pastelitoBoton" aria-label="Soplar la vela y pedir un deseo">
+                        <span class="vela">
+                            <span class="llama" id="llamaVela" aria-hidden="true"></span>
+                        </span>
+                        <span class="cobertura" aria-hidden="true"></span>
+                        <span class="cuerpo-pastel" aria-hidden="true"></span>
+                    </button>
+                    <p class="pastelito-instruccion" id="pastelitoInstruccion">Toca la vela y pide un deseo amor🕯️</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================= -->
+    <!-- FOOTER -->
+    <!-- ============================================= -->
+    <footer class="footer">
+        <!-- 🐶 SUBE AQUÍ TU IMAGEN: guárdala como "snoopy-footer.png" (fondo transparente recomendado) en la misma carpeta que este archivo -->
+        <div class="footer-snoopy" aria-hidden="true">
+            <img src="snoopy-footer.png"
+                 alt="Snoopy caminando y saludando"
+                 class="img-snoopy img-snoopy-footer"
+                 onerror="this.classList.add('img-error')">
+            <div class="snoopy-placeholder snoopy-placeholder-footer" aria-hidden="true">🐾❤️🐾</div>
+        </div>
+
+        <p class="footer-texto">Hecho con todo el amor del mundo para mi Gaby 💕</p>
+        <p class="footer-subtexto">Eres lo mejor que me ha pasado, eres radiante como el sol, y pequeñita como el tesoro más valioso.</p>
+
+        <div class="footer-corazones" aria-hidden="true">
+            <span>❤️</span>
+            <span>💛</span>
+            <span>❤️</span>
+            <span>💛</span>
+            <span>❤️</span>
+        </div>
+
+        <div class="footer-fotos">
+            <img src="gaby1.jpeg" alt="La sonrisa más hermosa" class="foto-footer">
+            <img src="gaby3.jpeg" alt="Esos ojitos lindos" class="foto-footer">
+            <img src="gaby4.jpeg" alt="Mi persona especial" class="foto-footer">
+        </div>
+
+        <button class="boton-beso" id="botonBeso">Enviarte un beso 💋</button>
+    </footer>
+
+    <!-- ============================================= -->
+    <!-- CONTENEDOR DE CONFETI (se llena vía JS al abrir los 15 pergaminos) -->
+    <!-- ============================================= -->
+    <div class="confeti-container" id="confetiContainer" aria-hidden="true"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
